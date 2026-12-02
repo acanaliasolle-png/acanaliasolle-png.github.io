@@ -12,5 +12,5 @@ desenvolupat amb HTML, CSS i JavaScript.
 
 ## Publicació
 La pàgina web està publicada mitjançant GitHub Pages.
-Adreça: https://acanaliasolle-png.github.io
+Adreça: https://acanaliasolle-png.github.io/sobre_mi.html
 
