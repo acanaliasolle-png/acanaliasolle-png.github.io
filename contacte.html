@@ -13,9 +13,9 @@
 <body>
 
   <header>
-    <p class="site-eyebrow">PORTAFOLI PERSONAL</p>
+    <p class="site-title">PORTAFOLI PERSONAL</p>
     <h1>Aleix Canalias Ollé</h1>
-    <p class="site-subtitle">Posem-nos en contacte</p>
+    <p class="site-subtitle">La vida sempre serà molt més del que els ulls poden veure</p>
   </header>
 
   <section>
@@ -29,68 +29,37 @@
       </ul>
     </nav>
     <article>
-      <h2>Formulari</h2>
+      <h2>Formulari de contacte</h2>
       <form action="gracies.html" method="post">
-
         <fieldset>
-          <legend>Dades del client:</legend>
-          <label for="nom">Nom i cognoms: </label>
-          <input type="text" id="nom" name="nom" maxlength="50" size="50" required
-            placeholder="Escriu el teu nom i cognoms">
+          <legend>Les teves dades</legend>
 
-          <label for="document">Document identitat:</label>
-          <input type="text" id="document" name="document" maxlength="9" size="20" required
-            pattern="^(?:[XYZ]|[0-9])[0-9]{7}[A-Z]$" title="Format NIE: X1234567L o 12345678A"
-            placeholder="Ex: X1234567L">
+          <label for="nom">Nom i cognoms *</label>
+          <input type="text" id="nom" name="nom" required minlength="3" maxlength="60" autocomplete="name"
+            pattern="[A-Za-zÀ-ÿ'’· -]{3,60}" title="Només lletres i espais (mínim 3 caràcters)">
 
-          <label for="correu">Correu electrònic:</label>
-          <input type="email" id="correu" name="correu" maxlength="100" size="30" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{3,}$"
-            placeholder="nom@exemple.com">
-
-          <label for="contrasenya">Contrasenya:</label>
-          <input type="password" autocomplete="new-password" id="contrasenya" name="contrasenya" minlength="6"
-            maxlength="20" size="20" required pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{6,20}$"
-            title="La contrasenya ha de tenir mínim 6 caràcters, incloent majúscules, minúscules i números"
-            placeholder="Introdueix la contrasenya">
-        </fieldset>
-        <fieldset>
-          <legend>Informació addicional:</legend>
-          <label for="tipusClient">Tipus de client: </label>
-          <div class="opcio-client">
-            <label><input type="radio" id="particular" name="tipusClient" value="particular" checked> Particular</label>
-            <label><input type="radio" id="empresa" name="tipusClient" value="empresa"> Empresa</label>
-          </div>
+          <label for="correu">Adreça electrònica *</label>
+          <input type="email" id="correu" name="correu" required maxlength="100" autocomplete="email"
+            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" title="Format: nom@exemple.com">
         </fieldset>
 
         <fieldset>
-          <legend>Imprescindible visitar: </legend>
-          <label for="lloc">Llocs: </label>
-          <select id="lloc" name="lloc" required>
-            <option value="">Selecciona un lloc</option>
-            <option value="esglesia">Església</option>
-            <option value="parc">Moli del vent</option>
-            <option value="museu">Margaridolla</option>
-          </select>
-        </fieldset>
+          <legend>El teu missatge</legend>
 
-        <fieldset>
-          <legend for="menjar">Restauració: </legend>
-          <label for="menjar">Menjar: </label>
-          <select id="menjar" name="menjar" required>
-            <option value="">Selecciona un menjar</option>
-            <option value="truita">Truita de patata</option>
-            <option value="paella">Paella</option>
-            <option value="olives">Olives</option>
-          </select>
+          <label for="assumpte">Assumpte *</label>
+          <input type="text" id="assumpte" name="assumpte" required minlength="5" maxlength="80">
+
+          <label for="missatge">Missatge *</label>
+          <textarea id="missatge" name="missatge" rows="6" required minlength="10" maxlength="500"></textarea>
         </fieldset>
 
         <label class="condicio-label">
           <input type="checkbox" id="condicio" name="condicio" value="acceptada" required>
-          Accepte les condicions
+          Accepto les condicions *
         </label>
-        <br>
+
         <button type="submit" action="gracies.html">Enviar</button>
-        <button type="reset">Reset</button>
+        <button type="reset">Esborrar</button>
       </form>
     </article>
   </section>

@@ -24,6 +24,20 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Evitar desbordament horitzontal */
+img,
+table {
+  max-width: 100%;
+}
+
+p,
+td,
+th,
+li {
+  overflow-wrap: anywhere;
+}
+
+
 header {
   padding: 48px 24px 54px;
   background-image: linear-gradient(110deg, rgba(48, 29, 66, 0.94), rgba(89, 53, 120, 0.62)), url("Gunpla.png");
@@ -33,7 +47,7 @@ header {
   text-align: left;
 }
 
-.site-eyebrow,
+.site-title,
 .site-subtitle,
 header h1 {
   width: min(100%, 1040px);
@@ -41,7 +55,7 @@ header h1 {
   margin-left: auto;
 }
 
-.site-eyebrow {
+.site-title {
   margin-top: 0;
   margin-bottom: 12px;
   color: #bce7c7;
@@ -63,6 +77,7 @@ header h1 {
   color: #f0e9f6;
   font-size: 1.1rem;
 }
+
 
 nav {
   flex: 0 0 auto;
@@ -106,6 +121,7 @@ nav li a:focus-visible:not(.active) {
   background: var(--color-purple-light);
   color: var(--color-accent);
 }
+
 
 section {
   flex: 1;
@@ -163,38 +179,56 @@ p {
   background: #fcfaff;
 }
 
+.competencia-bloc-ample {
+  grid-column: 1 / -1;
+}
+
 .competencia-bloc h2 {
   margin: 0 0 14px;
   color: var(--color-ink);
   font-size: 1.35rem;
 }
 
-.competencia-bloc p {
-  margin: 8px 0;
+.taula-competencies {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #e7deee;
 }
 
-.llista-habilitats {
-  width: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  list-style: none;
-}
-
-.llista-habilitats li {
-  padding: 8px 0 8px 22px;
+.taula-competencies caption {
+  padding-bottom: 10px;
   color: var(--color-muted);
-  position: relative;
+  font-size: 0.9rem;
+  text-align: left;
 }
 
-.llista-habilitats li::before {
-  position: absolute;
-  left: 0;
-  color: var(--color-accent);
-  content: "•";
-  font-size: 1.2rem;
+.taula-competencies th,
+.taula-competencies td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e7deee;
+  text-align: left;
 }
+
+.taula-competencies thead th {
+  background: var(--color-purple);
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.taula-competencies tbody tr:nth-child(even) {
+  background: #fcfaff;
+}
+
+.taula-competencies tbody tr:hover {
+  background: var(--color-accent-light);
+}
+
+.taula-competencies .estat {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
 
 .aficions-contingut {
   flex: 1;
@@ -207,21 +241,32 @@ p {
   margin: 8px 0;
 }
 
-.aficions-etiqueta-fosca {
-  margin: 0;
-  color: var(--color-accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+.aficions-blocs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.aficions-bloc {
+  min-width: 0;
+}
+
+.aficions-bloc-titol {
+  margin: 0 0 4px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--color-accent);
+  color: var(--color-ink);
+  font-size: 1.5rem;
 }
 
 .aficio-targeta {
   display: flex;
-  align-items: center;
-  gap: 24px;
-  max-width: 620px;
-  margin-top: 32px;
-  padding: 28px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 24px;
   border: 1px solid #e7deee;
   border-radius: 16px;
   background: var(--color-surface);
@@ -239,23 +284,16 @@ p {
   font-size: 2.4rem;
 }
 
-.aficio-targeta .aficio-categoria {
-  margin: 0 0 6px;
-  color: var(--color-accent);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.aficio-targeta h3 {
+.aficio-targeta h4 {
   margin: 0 0 8px;
   color: var(--color-ink);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
 }
 
-.aficio-targeta p:last-child {
+.aficio-targeta p {
   margin: 0;
 }
+
 
 .projectes-grid {
   display: grid;
@@ -297,6 +335,7 @@ p {
   font-weight: 700;
 }
 
+
 footer {
   padding: 12px 20px;
   background: var(--color-ink);
@@ -308,9 +347,14 @@ footer p {
   color: #f0e9f6;
 }
 
-@media (max-width: 600px) {
+
+@media (max-width: 768px) {
   header {
     padding: 40px 20px;
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
   }
 
   nav {
@@ -318,11 +362,7 @@ footer p {
   }
 
   nav li {
-    flex: 1 1 30%;
-  }
-
-  nav li a {
-    padding: 12px 8px;
+    flex: 1 1 33%;
   }
 
   article {
@@ -333,7 +373,8 @@ footer p {
 
   .flex,
   .competencia-grid,
-  .projectes-grid {
+  .projectes-grid,
+  .aficions-blocs {
     grid-template-columns: 1fr;
   }
 
@@ -346,11 +387,50 @@ footer p {
     width: calc(100% - 40px);
     padding: 40px 0 56px;
   }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 32px 16px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .site-subtitle {
+    font-size: 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  nav li {
+    flex: 1 1 100%;
+  }
+
+  nav li a {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #efe8f5;
+  }
+
+  nav li a.active {
+    box-shadow: inset 4px 0 var(--color-accent);
+  }
+
+  article {
+    padding: 18px;
+  }
+
+  article h2,
+  .aficions-presentacio h2 {
+    font-size: 1.5rem;
+  }
 
   .aficio-targeta {
-    align-items: flex-start;
-    gap: 16px;
-    padding: 22px;
+    padding: 20px;
   }
 
   .aficio-icon {
@@ -358,5 +438,33 @@ footer p {
     width: 60px;
     height: 60px;
     font-size: 2rem;
+  }
+
+  .taula-competencies thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .taula-competencies,
+  .taula-competencies tbody,
+  .taula-competencies tr,
+  .taula-competencies td {
+    display: block;
+    width: 100%;
+  }
+
+  .taula-competencies tr {
+    border-bottom: 2px solid #e7deee;
+  }
+
+  .taula-competencies td {
+    border: 0;
+    padding: 6px 16px;
+  }
+
+  .taula-competencies td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--color-ink);
   }
 }

@@ -94,3 +94,89 @@ article form button[type="reset"] {
 article form button:hover {
   filter: brightness(0.94);
 }
+
+article form textarea {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid #ddd0e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #30213d;
+  font: inherit;
+  resize: vertical;
+}
+
+article form small {
+  display: block;
+  margin-bottom: 12px;
+  color: #62566d;
+  font-size: 0.85rem;
+}
+
+.avis-demo {
+  padding: 10px 14px;
+  border-left: 4px solid #593578;
+  background: #f0e9f6;
+  border-radius: 6px;
+}
+
+.nota-obligatori {
+  font-size: 0.9rem;
+}
+
+
+article form textarea:focus {
+  border-color: #27864a;
+  outline: 2px solid rgba(39, 134, 74, 0.18);
+}
+
+article form input:not(:placeholder-shown):invalid,
+article form textarea:not(:placeholder-shown):invalid {
+  border-color: #c0392b;
+  background: #fff5f4;
+  outline: 2px solid rgba(192, 57, 43, 0.15);
+}
+
+
+article form input:not(:placeholder-shown):valid,
+article form textarea:not(:placeholder-shown):valid {
+  border-color: #27864a;
+}
+
+@media (max-width: 768px) {
+  article form {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  article form {
+    padding: 12px;
+  }
+
+  fieldset {
+    padding: 12px;
+  }
+
+  /* Evita el zoom automàtic d'iOS i facilita tocar els camps */
+  article form input[type="text"],
+  article form input[type="email"],
+  article form textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .opcio-client {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Botons a tota l'amplada */
+  article form button {
+    width: 100%;
+    margin: 10px 0 0;
+    padding: 14px;
+  }
+}
